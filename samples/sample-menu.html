@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم النكهة (تجريبي) — القائمة</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f1411;color:#f2f2f2;margin:0;padding:16px;max-width:720px;margin:auto}
+h1{color:#d4af37} .card{display:flex;gap:12px;align-items:center;background:#1a211c;border:1px solid #2b352e;border-radius:14px;padding:12px;margin:8px 0}
+.card h3{margin:0} .card p{margin:4px 0;color:#b9c4bb} .price{margin-inline-start:auto;color:#7bd88a;font-weight:700;white-space:nowrap}
+button{background:#1f9d55;color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #2b352e;background:#151b17;color:#fff;box-sizing:border-box}
+#bar{position:sticky;bottom:10px;background:#d4af37;color:#111;border-radius:14px;padding:14px;font-weight:700;text-align:center;cursor:pointer}</style></head>
+<body><h1>مطعم النكهة (تجريبي)</h1><p>قائمة تجريبية — الأسعار للعرض فقط.</p>
+<input placeholder="ابحث في القائمة…" oninput="document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(this.value)?'flex':'none')">
+<section><h2>الأطباق الرئيسية</h2><article class="card" data-name="مندي دجاج"><div><h3>مندي دجاج</h3><p>أرز مدخن مع دجاج متبل</p></div><div class="price">25.00 ر.س</div><button onclick="add(this)" data-n="مندي دجاج" data-p="25.0">أضف</button></article><article class="card" data-name="كبسة لحم"><div><h3>كبسة لحم</h3><p>لحم طري مع أرز بسمتي</p></div><div class="price">40.00 ر.س</div><button onclick="add(this)" data-n="كبسة لحم" data-p="40.0">أضف</button></article></section><section><h2>المشروبات</h2><article class="card" data-name="عصير برتقال طازج"><div><h3>عصير برتقال طازج</h3><p>يُعصر عند الطلب</p></div><div class="price">8.00 ر.س</div><button onclick="add(this)" data-n="عصير برتقال طازج" data-p="8.0">أضف</button></article></section><div id="bar" onclick="send()">إرسال الطلب عبر واتساب — <span id="t">0.00</span> ر.س</div>
+<script>let cart={};function add(b){let n=b.dataset.n;cart[n]=cart[n]||{name:n,price:+b.dataset.p,qty:0};cart[n].qty++;
+document.getElementById('t').textContent=Object.values(cart).reduce((s,l)=>s+l.price*l.qty,0).toFixed(2)}
+function send(){let lines=Object.values(cart);if(!lines.length)return alert('أضف صنفاً أولاً');
+let txt='طلب جديد:\n'+lines.map(l=>`- ${l.name} × ${l.qty}`).join('\n');
+location.href='https://wa.me/967700000000?text='+encodeURIComponent(txt)}</script></body></html>
