@@ -6,7 +6,17 @@ h1{color:#d4af37} .card{display:flex;gap:12px;align-items:center;background:#1a2
 .card h3{margin:0} .card p{margin:4px 0;color:#b9c4bb} .price{margin-inline-start:auto;color:#7bd88a;font-weight:700;white-space:nowrap}
 button{background:#1f9d55;color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer}
 input{width:100%;padding:12px;border-radius:12px;border:1px solid #2b352e;background:#151b17;color:#fff;box-sizing:border-box}
-#bar{position:sticky;bottom:10px;background:#d4af37;color:#111;border-radius:14px;padding:14px;font-weight:700;text-align:center;cursor:pointer}</style><meta name="theme-color" content="#0f1411"></head>
+#bar{position:sticky;bottom:10px;background:#d4af37;color:#111;border-radius:14px;padding:14px;font-weight:700;text-align:center;cursor:pointer}</style><meta name="theme-color" content="#0f1411"><meta name="description" content="قائمة مطعم عربية برمز QR: تصفّح الأصناف، ابحث بسرعة، واجمع طلبك ثم أرسله واتساب — عرض تجريبي حي.">
+<link rel="canonical" href="https://alrfide.github.io/arabic-restaurant-menu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مطعم النكهة (تجريبي) — القائمة">
+<meta property="og:description" content="قائمة مطعم عربية برمز QR: تصفّح الأصناف، ابحث بسرعة، واجمع طلبك ثم أرسله واتساب — عرض تجريبي حي.">
+<meta property="og:url" content="https://alrfide.github.io/arabic-restaurant-menu/">
+<meta property="og:image" content="https://alrfide.github.io/arabic-restaurant-menu/docs/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230f1411%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2713%27%20fill%3D%27none%27%20stroke%3D%27%231f9d55%27%20stroke-width%3D%276%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%274%27%20fill%3D%27%231f9d55%27%2F%3E%3C%2Fsvg%3E">
+</head>
 <body><h1>مطعم النكهة (تجريبي)</h1><p>قائمة تجريبية — الأسعار للعرض فقط.</p>
 <input placeholder="ابحث في القائمة…" oninput="document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(this.value)?'flex':'none')">
 <section><h2>الأطباق الرئيسية</h2><article class="card" data-name="مندي دجاج"><div><h3>مندي دجاج</h3><p>أرز مدخن مع دجاج متبل</p></div><div class="price">25.00 ر.س</div><button onclick="add(this)" data-n="مندي دجاج" data-p="25.0">أضف</button></article><article class="card" data-name="كبسة لحم"><div><h3>كبسة لحم</h3><p>لحم طري مع أرز بسمتي</p></div><div class="price">40.00 ر.س</div><button onclick="add(this)" data-n="كبسة لحم" data-p="40.0">أضف</button></article></section><section><h2>المشروبات</h2><article class="card" data-name="عصير برتقال طازج"><div><h3>عصير برتقال طازج</h3><p>يُعصر عند الطلب</p></div><div class="price">8.00 ر.س</div><button onclick="add(this)" data-n="عصير برتقال طازج" data-p="8.0">أضف</button></article></section><div id="bar" onclick="send()">إرسال الطلب عبر واتساب — <span id="t">0.00</span> ر.س</div>
